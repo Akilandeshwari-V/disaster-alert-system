@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — DAMS</title>
+<link rel="stylesheet" href="/css/style.css" />
+<style>
+  #googleMap { height: 100%; min-height: 520px; background: #10141d; }
+  .gdacs-meta { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; font-size:12px; color:var(--muted); }
+  .gdacs-source { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/index.html" class="brand">
+      <span class="brand__mark"></span>
+      <span>DAMS <small>CITIZEN PORTAL</small></span>
+    </a>
+    <nav class="sidebar__nav">
+      <a href="#alerts" class="active">🚨 Live Alerts</a>
+      <a href="#map">🗺️ Alert Map</a>
+      <a href="#report">📝 Report Incident</a>
+      <a href="#my-reports">📋 My Reports</a>
+    </nav>
+    <div class="sidebar__foot">
+      <div class="user-chip">
+        <div class="user-chip__avatar" id="avatarInitial">?</div>
+        <div class="user-chip__info">
+          <strong id="userName">—</strong>
+          <span id="userRole">—</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-block btn-sm" style="margin-top:12px" onclick="Session.logout()">Log Out</button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <div class="topbar">
+      <div>
+        <h1>Live Situation Overview</h1>
+        <p class="sub">Real-time alerts and incident reporting for your area.</p>
+      </div>
+      <div class="presence-chip"><span class="dot"></span><span id="presenceCount">0</span> connected right now</div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="label">ACTIVE ALERTS</div><div class="value" id="kpiActive" style="color:var(--alert)">—</div></div>
+      <div class="kpi-card"><div class="label">CRITICAL</div><div class="value" id="kpiCritical" style="color:var(--warn)">—</div></div>
+      <div class="kpi-card"><div class="label">RESOLVED</div><div class="value" id="kpiResolved" style="color:var(--safe)">—</div></div>
+      <div class="kpi-card"><div class="label">MY REPORTS</div><div class="value" id="kpiMyReports">—</div></div>
+    </div>
+
+    <div class="panel" id="alerts">
+      <div class="panel__head">
+        <div style="display:flex;align-items:center;gap:12px">
+          <h3>Live Alert Feed</h3>
+          <button class="btn btn-ghost btn-sm" id="btnRefresh" title="Refresh Live Data">🔄 Refresh</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <select id="regionSelect" class="btn btn-ghost btn-sm" style="background:var(--bg-secondary);color:var(--fg);border:1px solid var(--border);padding:4px 8px;border-radius:6px">
+            <option value="india" selected>🇮🇳 India Disasters</option>
+            <option value="all">🌍 All Global GDACS</option>
+          </select>
+          <div class="filter-bar" id="filterBar" style="margin:0">
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="critical">Critical</button>
+            <button class="filter-chip" data-filter="high">High</button>
+            <button class="filter-chip" data-filter="medium">Medium</button>
+            <button class="filter-chip" data-filter="low">Low</button>
+          </div>
+        </div>
+      </div>
+      <div class="feed" id="alertFeed">
+        <div class="loader"><span class="spinner"></span> Loading alerts…</div>
+      </div>
+    </div>
+
+    <div class="panel" id="map">
+      <div class="panel__head">
+        <h3>Live India Disaster Map</h3>
+        <span class="gdacs-source" id="mapSubTitle">Real data · GDACS (India Filtered)</span>
+      </div>
+      <div class="map-shell"><div id="googleMap"></div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel" id="report">
+        <div class="panel__head"><h3>Report an Incident</h3></div>
+        <div class="form-msg" id="reportMsg"></div>
+        <form id="reportForm">
+          <div class="field">
+            <label for="rType">Incident type</label>
+            <select id="rType" required>
+              <option value="">Select type…</option>
+              <option value="flood">Flood</option>
+              <option value="fire">Fire</option>
+              <option value="earthquake">Earthquake</option>
+              <option value="cyclone">Cyclone / Storm</option>
+              <option value="landslide">Landslide</option>
+              <option value="accident">Accident</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rSeverity">Perceived severity</label>
+            <select id="rSeverity">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rLocation">Location</label>
+            <input type="text" id="rLocation" placeholder="e.g. T. Nagar, Chennai" required />
+          </div>
+          <div class="field">
+            <label for="rDesc">What's happening?</label>
+            <textarea id="rDesc" placeholder="Describe what you're observing…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="reportBtn">Submit Report →</button>
+        </form>
+      </div>
+
+      <div class="panel" id="my-reports">
+        <div class="panel__head"><h3>My Submitted Reports</h3></div>
+        <div id="myReportsList">
+          <div class="loader"><span class="spinner"></span> Loading…</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

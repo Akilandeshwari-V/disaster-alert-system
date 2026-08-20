@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Disaster Alert Management System — Real-Time Emergency Response</title>
+<meta name="description" content="A full-stack disaster alert management platform for broadcasting, tracking, and responding to emergencies in real time." />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="eas-ticker">
+  <div class="eas-ticker__track" id="tickerTrack">
+    <span class="eas-ticker__item"><span class="eas-ticker__dot"></span>Loading live alert feed…</span>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="container navbar__inner">
+    <a href="/index.html" class="brand">
+      <span class="brand__mark"></span>
+      <span>DAMS <small>DISASTER ALERT MGMT SYSTEM</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#live-alerts">Live Alerts</a>
+    </div>
+    <div class="nav-cta">
+      <a href="/pages/login.html" class="btn btn-ghost btn-sm" data-guest-only>Log In</a>
+      <a href="/pages/register.html" class="btn btn-primary btn-sm" data-guest-only>Report / Sign Up</a>
+      <a href="/pages/dashboard.html" class="btn btn-primary btn-sm" data-auth-only data-dash-link style="display:none">Go to Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero__grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> LIVE MONITORING · 24/7 EMERGENCY NETWORK</div>
+      <h1>When disaster strikes,<br><span class="accent">seconds decide</span> outcomes.</h1>
+      <p class="lead">DAMS broadcasts verified emergency alerts the instant they're issued, lets citizens report incidents from the ground, and gives response teams one command view of everything unfolding right now.</p>
+      <div class="hero__actions">
+        <a href="/pages/register.html" class="btn btn-primary">Get Alert Access →</a>
+        <a href="#how-it-works" class="btn btn-ghost">See How It Works</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><div class="num alert-color" id="statCritical">0</div><div class="label">CRITICAL NOW</div></div>
+        <div class="stat"><div class="num warn-color" id="statActive">0</div><div class="label">ACTIVE ALERTS</div></div>
+        <div class="stat"><div class="num safe-color" id="statResolved">0</div><div class="label">RESOLVED</div></div>
+        <div class="stat"><div class="num" id="statTotal">0</div><div class="label">TOTAL LOGGED</div></div>
+      </div>
+    </div>
+
+    <div class="radar-wrap" aria-hidden="true">
+      <div class="radar-ring r1"></div>
+      <div class="radar-ring r2"></div>
+      <div class="radar-ring r3"></div>
+      <div class="radar-crosshair"></div>
+      <div class="radar-sweep"></div>
+      <div id="radarBlips"></div>
+      <div class="radar-center"></div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span> PLATFORM</div>
+      <h2>Built for the moment it matters</h2>
+      <p>Every part of DAMS is designed around one job: get accurate information to the right people before the situation escalates.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card reveal">
+        <div class="feature-card__icon" style="background:var(--alert-dim)">🚨</div>
+        <h3>Instant Broadcast Alerts</h3>
+        <p>Admins and responders push verified alerts that reach every connected citizen in real time over a live socket connection — no page refresh required.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-card__icon" style="background:var(--warn-dim)">📍</div>
+        <h3>Ground-Level Reporting</h3>
+        <p>Citizens report incidents with location, severity, and description directly from the field, feeding a live triage queue for response teams.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-card__icon" style="background:var(--info-dim)">🗺️</div>
+        <h3>Live Map Intelligence</h3>
+        <p>Every alert and report is plotted on an interactive map, giving coordinators spatial awareness of where help is needed most.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-card__icon" style="background:var(--safe-dim)">🔐</div>
+        <h3>Role-Based Access</h3>
+        <p>Citizens, responders, and administrators each get a tailored view with permissions that match their responsibility in an emergency.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-card__icon" style="background:var(--alert-dim)">📊</div>
+        <h3>Command Dashboard</h3>
+        <p>Track active vs. resolved incidents, severity breakdowns, and reporting volume from a single administrative control panel.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-card__icon" style="background:var(--warn-dim)">⚡</div>
+        <h3>Built to Stay Online</h3>
+        <p>A lightweight, dependency-minimal backend keeps the system fast and easy to deploy exactly when infrastructure is under strain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how-it-works" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span> WORKFLOW</div>
+      <h2>From first sighting to resolution</h2>
+      <p>A disaster alert moves through four stages inside DAMS — here's exactly how.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step reveal">
+        <div class="flow-step__num">01</div>
+        <h4>Detect / Report</h4>
+        <p>A citizen files an incident report, or an official source flags a developing threat.</p>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-step__num">02</div>
+        <h4>Verify</h4>
+        <p>Responders and administrators triage the report and confirm severity and location.</p>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-step__num">03</div>
+        <h4>Broadcast</h4>
+        <p>A verified alert is published instantly to every citizen connected to the network.</p>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-step__num">04</div>
+        <h4>Resolve</h4>
+        <p>Once the threat has passed, the alert is marked resolved and archived for the record.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="live-alerts">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span> RIGHT NOW</div>
+      <h2>Live active alerts</h2>
+      <p>A real-time preview pulled directly from the DAMS alert feed.</p>
+    </div>
+    <div class="feed" id="landingFeed">
+      <div class="loader"><span class="spinner"></span> Scanning for active alerts…</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Get connected to the alert network</h2>
+      <p>Create a free account to receive real-time alerts, report incidents in your area, and stay ahead of emergencies.</p>
+      <div class="cta-band__actions">
+        <a href="/pages/register.html" class="btn btn-primary">Create Free Account</a>
+        <a href="/pages/login.html" class="btn btn-ghost">I already have an account</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer__inner">
+    <p class="mono">DAMS — Disaster Alert Management System · Full-Stack Emergency Response Platform</p>
+    <p class="mono">Built for rapid, reliable emergency communication.</p>
+  </div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

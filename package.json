@@ -1,0 +1,14 @@
+{
+  "name": "disaster-alert-system-root",
+  "version": "1.0.0",
+  "description": "Disaster Alert Management System",
+  "main": "disaster-alert-system/server.js",
+  "scripts": {
+    "start": "cd disaster-alert-system && node server.js",
+    "dev": "cd disaster-alert-system && npm run dev",
+    "postinstall": "cd disaster-alert-system && npm install"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

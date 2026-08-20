@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Panel — DAMS</title>
+<link rel="stylesheet" href="/css/style.css" />
+<style>#googleMap{height:100%;min-height:520px;background:#10141d}</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/index.html" class="brand">
+      <span class="brand__mark"></span>
+      <span>DAMS <small>COMMAND CENTER</small></span>
+    </a>
+    <nav class="sidebar__nav">
+      <a href="#overview" class="active">📊 Overview</a>
+      <a href="#create">➕ Broadcast Alert</a>
+      <a href="#manage">🚨 Manage Alerts</a>
+      <a href="#reports">📥 Incident Reports</a>
+    </nav>
+    <div class="sidebar__foot">
+      <div class="user-chip">
+        <div class="user-chip__avatar" id="avatarInitial">?</div>
+        <div class="user-chip__info">
+          <strong id="userName">—</strong>
+          <span id="userRole">—</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-block btn-sm" style="margin-top:12px" onclick="Session.logout()">Log Out</button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <div class="topbar" id="overview">
+      <div>
+        <h1>Emergency Command Center</h1>
+        <p class="sub">Broadcast alerts, triage incoming reports, and monitor the network in real time.</p>
+      </div>
+      <div class="presence-chip"><span class="dot"></span><span id="presenceCount">0</span> citizens connected</div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="label">ACTIVE ALERTS</div><div class="value" id="kpiActive" style="color:var(--alert)">—</div></div>
+      <div class="kpi-card"><div class="label">CRITICAL</div><div class="value" id="kpiCritical" style="color:var(--warn)">—</div></div>
+      <div class="kpi-card"><div class="label">RESOLVED</div><div class="value" id="kpiResolved" style="color:var(--safe)">—</div></div>
+      <div class="kpi-card"><div class="label">PENDING REPORTS</div><div class="value" id="kpiPending">—</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel" id="create">
+        <div class="panel__head"><h3>Broadcast a New Alert</h3></div>
+        <div class="form-msg" id="createMsg"></div>
+        <form id="createForm">
+          <div class="field">
+            <label for="cTitle">Alert title</label>
+            <input type="text" id="cTitle" placeholder="e.g. Flash Flood Warning" required />
+          </div>
+          <div class="grid-2" style="gap:14px">
+            <div class="field">
+              <label for="cType">Disaster type</label>
+              <select id="cType" required>
+                <option value="flood">Flood</option>
+                <option value="fire">Fire</option>
+                <option value="earthquake">Earthquake</option>
+                <option value="cyclone">Cyclone / Storm</option>
+                <option value="landslide">Landslide</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cSeverity">Severity</label>
+              <select id="cSeverity" required>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cLocation">Location</label>
+            <input type="text" id="cLocation" placeholder="e.g. Chennai, Tamil Nadu" required />
+          </div>
+          <div class="grid-2" style="gap:14px">
+            <div class="field">
+              <label for="cLat">Latitude <span style="color:var(--text-dim)">(optional)</span></label>
+              <input type="number" step="any" id="cLat" placeholder="13.0827" />
+            </div>
+            <div class="field">
+              <label for="cLng">Longitude <span style="color:var(--text-dim)">(optional)</span></label>
+              <input type="number" step="any" id="cLng" placeholder="80.2707" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="cDesc">Description</label>
+            <textarea id="cDesc" placeholder="Details citizens need to know…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="createBtn">Broadcast Alert →</button>
+        </form>
+      </div>
+
+      <div class="panel" id="reports">
+        <div class="panel__head"><h3>Incoming Incident Reports</h3></div>
+        <div id="reportsList">
+          <div class="loader"><span class="spinner"></span> Loading reports…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="manage">
+      <div class="panel__head">
+        <h3>Manage Alerts</h3>
+        <div class="filter-bar" id="filterBar" style="margin:0">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="active">Active</button>
+          <button class="filter-chip" data-filter="resolved">Resolved</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr><th>Alert</th><th>Type</th><th>Severity</th><th>Location</th><th>Status</th><th>Posted</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="alertsTableBody">
+            <tr><td colspan="7"><div class="loader"><span class="spinner"></span> Loading…</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="map-panel">
+      <div class="panel__head"><h3>Live India Situation Map</h3><span style="font-size:11px;color:var(--muted);text-transform:uppercase">GDACS</span></div>
+      <div class="map-shell"><div id="googleMap"></div></div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
